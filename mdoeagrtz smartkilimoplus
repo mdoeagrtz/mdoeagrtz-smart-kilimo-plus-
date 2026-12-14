@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDOE AGRTZ | SMART KILIMO PLUS</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f8f3;
+  color: #26382b;
+  line-height: 1.7;
+}
+
+header {
+  background: #07552e;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 27px;
+}
+
+header p {
+  color: #c9e8d2;
+}
+
+nav {
+  background: #063d24;
+  padding: 13px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+  font-size: 14px;
+  display: inline-block;
+}
+
+.hero {
+  background: linear-gradient(#003d24a8,#003d24a8),
+  url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200');
+  background-size: cover;
+  background-position: center;
+  padding: 100px 20px;
+  color: white;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+}
+
+.button {
+  display: inline-block;
+  background: #b5dc55;
+  color: #063d24;
+  padding: 12px 25px;
+  margin-top: 25px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+section {
+  padding: 45px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+section h2 {
+  color: #07552e;
+  margin-bottom: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.card {
+  background: white;
+  padding: 23px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.card h3 {
+  color: #07552e;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+.about {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+}
+
+.contact {
+  background: #07552e;
+  color: white;
+  text-align: center;
+  max-width: 100%;
+}
+
+.contact h2 {
+  color: white;
+}
+
+footer {
+  background: #063d24;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>MDOE AGRTZ</h1>
+<p>SMART KILIMO PLUS</p>
+<p>Maarifa ya Kilimo | Ubunifu | Uzalishaji Bora</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#services">Kilimo</a>
+<a href="#knowledge">Makala</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Karibu SMART KILIMO PLUS</h2>
+<p>
+Jukwaa la maarifa ya kilimo linalolenga kushirikisha
+elimu, mbinu za kisasa na uzoefu wa vitendo katika
+uzalishaji bora wa mazao.
+</p>
+<a href="#knowledge" class="button">Jifunze Kilimo</a>
+</div>
+
+<section id="about">
+<div class="about">
+<h2>Kuhusu SMART KILIMO PLUS</h2>
+<p>
+SMART KILIMO PLUS ni jukwaa linaloshirikisha maarifa
+na taarifa mbalimbali kuhusu kilimo. Tunajikita katika
+kuelimisha kuhusu uzalishaji wa mazao, utunzaji wa
+mimea, udhibiti wa wadudu na magonjwa pamoja na
+usimamizi wa mazao baada ya mavuno.
+</p>
+</div>
+</section>
+
+<section id="services">
+<h2>Maeneo Yetu ya Elimu</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌱 Crop Production</h3>
+<p>Elimu kuhusu maandalizi ya shamba, uchaguzi wa mbegu,
+upandaji na utunzaji wa mazao.</p>
+</div>
+
+<div class="card">
+<h3>🐛 Pest Management</h3>
+<p>Utambuzi na udhibiti wa wadudu waharibifu
+na magonjwa ya mimea.</p>
+</div>
+
+<div class="card">
+<h3>💧 Soil & Water</h3>
+<p>Usimamizi wa afya ya udongo, matumizi ya mbolea
+na maji katika uzalishaji.</p>
+</div>
+
+<div class="card">
+<h3>🍅 Horticulture</h3>
+<p>Maarifa kuhusu uzalishaji wa matunda, mboga
+na mazao ya viungo.</p>
+</div>
+
+<div class="card">
+<h3>🧺 Postharvest</h3>
+<p>Uvunaji bora, uhifadhi na kupunguza upotevu
+wa mazao baada ya kuvuna.</p>
+</div>
+
+<div class="card">
+<h3>📈 Agribusiness</h3>
+<p>Masoko, thamani ya mazao na fursa za biashara
+katika sekta ya kilimo.</p>
+</div>
+
+</div>
+</section>
+
+<section id="knowledge">
+<h2>Maarifa ya Kilimo</h2>
+<div class="cards">
+
+<div class="card">
+<h3>Uzalishaji Bora</h3>
+<p>Jifunze umuhimu wa kutumia mbegu bora,
+nafasi sahihi za upandaji na kanuni za kilimo.</p>
+</div>
+
+<div class="card">
+<h3>Utambuzi wa Changamoto</h3>
+<p>Jifunze kuchunguza dalili za mimea na
+kubaini changamoto zinazoweza kupunguza uzalishaji.</p>
+</div>
+
+<div class="card">
+<h3>Teknolojia za Kilimo</h3>
+<p>Fahamu mbinu na teknolojia zinazoweza
+kuboresha ufanisi wa uzalishaji.</p>
+</div>
+
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Tuungane Katika Kuendeleza Kilimo</h2>
+<p>SMART KILIMO PLUS – Maarifa kwa Maendeleo ya Kilimo.</p>
+<p>MDOE AGRTZ</p>
+</section>
+
+<footer>
+<p>© 2026 MDOE AGRTZ | SMART KILIMO PLUS</p>
+<p>All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
