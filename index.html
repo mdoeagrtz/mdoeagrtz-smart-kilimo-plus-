@@ -407,10 +407,12 @@ async function mkpLoadPosts() {
         .select("*")
         .order("created_at", { ascending: false });
 
-    if (error) {
-        feed.innerText = "Imeshindikana kupakia machapisho.";
-        return;
-    }
+  if (error) {
+    feed.innerText = "Tatizo: " + error.message;
+    console.error("Supabase error:", error);
+    return;
+}  
+    
 
     if (!data.length) {
         feed.innerText = "Hakuna machapisho kwa sasa.";
