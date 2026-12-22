@@ -3,291 +3,617 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MdoeAgrtz smartkilimoplus: maarifa ya horticulture, uzalishaji wa mazao, afya ya mimea na biashara ya kilimo.">
+<meta name="description" content="MdoeAgrtz smartkilimoplus: Maarifa ya horticulture, uzalishaji wa mazao, afya ya mimea na biashara ya kilimo.">
+<meta name="theme-color" content="#104b2a">
 <title>MdoeAgrtz smartkilimoplus | Maarifa Leo, Kilimo Bora Kesho</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
 --green:#176b3a;
 --deep:#104b2a;
+--dark:#092f1b;
 --lime:#e8f3e9;
 --cream:#fbfaf4;
 --gold:#e7b84b;
 --ink:#1e2b22;
---muted:#66736a
+--muted:#66736a;
+--white:#fff;
+--shadow:0 12px 35px rgba(16,75,42,.10);
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+
 body{
 margin:0;
 background:var(--cream);
 color:var(--ink);
-font-family:Arial,Helvetica,sans-serif;
-line-height:1.6
+font-family:"DM Sans",Arial,sans-serif;
+line-height:1.7;
 }
-a{color:inherit;text-decoration:none}
-button,.btn{
+
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+.top{
+background:var(--dark);
+color:#fff;
+text-align:center;
+padding:7px 12px;
+font-size:12px;
+letter-spacing:.5px;
+}
+
+header{
+background:rgba(255,255,255,.97);
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 3px 20px #0000000d;
+backdrop-filter:blur(12px);
+}
+
+.nav{
+max-width:1180px;
+margin:auto;
+padding:13px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+
+.brand{
+font-size:20px;
+font-weight:800;
+color:var(--green);
+line-height:1.2;
+}
+
+.brand small{
+display:block;
+font-size:10px;
+font-weight:600;
+color:var(--muted);
+letter-spacing:1px;
+margin-top:5px;
+}
+
+.links{
+display:flex;
+align-items:center;
+gap:19px;
+font-size:13px;
+font-weight:700;
+}
+
+.links a{
+transition:.2s;
+}
+
+.links a:hover{color:var(--green)}
+
+.lang{
+background:#fff;
+color:var(--green);
+border:1px solid #cbdccf;
+border-radius:30px;
+padding:8px 13px;
+font-weight:800;
+}
+
+.hero{
+position:relative;
+min-height:570px;
+display:flex;
+align-items:center;
+color:white;
+background:
+linear-gradient(90deg,rgba(5,39,21,.92),rgba(8,56,29,.72),rgba(8,56,29,.18)),
+url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90")
+center/cover no-repeat;
+}
+
+.hero-content{
+max-width:1180px;
+width:100%;
+margin:auto;
+padding:85px 25px;
+}
+
+.hero-label{
+display:inline-block;
+background:#ffffff20;
+border:1px solid #ffffff55;
+padding:7px 14px;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+letter-spacing:1px;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-family:"Playfair Display",Georgia,serif;
+font-size:clamp(37px,5.5vw,66px);
+line-height:1.12;
+max-width:760px;
+margin:0 0 20px;
+}
+
+.hero p{
+max-width:620px;
+font-size:17px;
+color:#f1f7f1;
+margin-bottom:25px;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
 border:0;
 border-radius:9px;
 background:var(--green);
 color:white;
-padding:11px 16px;
-font-weight:700;
-cursor:pointer
-}
-.top{
-background:var(--deep);
-color:white;
-text-align:center;
-padding:7px 12px;
-font-size:13px
-}
-header{
-background:white;
-position:sticky;
-top:0;
-z-index:10;
-box-shadow:0 2px 12px #00000012
-}
-.nav{
-max-width:1120px;
-margin:auto;
-padding:13px 18px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px
-}
-.brand{
+padding:12px 19px;
+font-size:14px;
 font-weight:800;
-color:var(--green);
-font-size:19px
+transition:.25s;
 }
-.brand small{
-display:block;
-color:var(--muted);
-font-size:11px;
-font-weight:500
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 20px #0002;
 }
-.links{
-display:flex;
-gap:17px;
-align-items:center;
-font-size:14px
-}
-.lang{
-padding:8px 11px;
-background:white;
-color:var(--green);
-border:1px solid #cbdccf
-}
-.hero{
-background:
-linear-gradient(110deg,#0d4829ee,#176b3ad9),
-url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85')
-center/cover;
-color:white;
-padding:82px 20px
-}
-.wrap{
-max-width:1080px;
-margin:auto
-}
-.hero h1{
-font-size:clamp(32px,5vw,54px);
-line-height:1.12;
-max-width:700px;
-margin:0 0 15px
-}
-.hero p{
-max-width:620px;
-font-size:18px
-}
-.hero .btn{
+
+.btn-gold{
 background:var(--gold);
-color:#243322;
-margin:8px 8px 0 0
+color:#26351f;
 }
-section{padding:55px 18px}
+
+.btn-outline{
+background:transparent;
+border:1px solid #ffffffaa;
+color:white;
+}
+
+.hero-actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.hero-note{
+margin-top:35px;
+display:flex;
+align-items:center;
+gap:10px;
+font-size:12px;
+color:#e8f3e9;
+}
+
+.hero-note span{
+width:8px;
+height:8px;
+background:var(--gold);
+border-radius:50%;
+}
+
+section{padding:75px 20px}
+
+.wrap{
+max-width:1180px;
+margin:auto;
+}
+
 .section-title{
 text-align:center;
-margin:0 auto 28px;
-max-width:700px
+max-width:720px;
+margin:0 auto 42px;
 }
+
+.eyebrow{
+color:var(--green);
+font-size:12px;
+font-weight:800;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
 .section-title h2{
+font-family:"Playfair Display",Georgia,serif;
+font-size:clamp(28px,4vw,39px);
 color:var(--deep);
-font-size:30px;
-margin:0 0 8px
+margin:7px 0 10px;
+line-height:1.2;
 }
-.section-title p{color:var(--muted)}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px
+
+.section-title p{
+color:var(--muted);
+margin:0;
+font-size:15px;
 }
-.card{
-background:white;
-border:1px solid #e6ece5;
-border-radius:15px;
-padding:22px;
-box-shadow:0 5px 18px #183c2410
+
+.about{
+background:var(--lime);
 }
-.card h3{color:var(--green)}
-.card p{color:var(--muted)}
-.about,.contact{background:var(--lime)}
+
 .aboutbox{
 max-width:850px;
 margin:auto;
-text-align:center
+text-align:center;
 }
-.posts{background:white}
+
+.aboutbox p{
+font-size:16px;
+}
+
+.about-highlight{
+display:flex;
+justify-content:center;
+gap:35px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.highlight-item{
+font-weight:800;
+color:var(--green);
+font-size:14px;
+}
+
+.highlight-item span{
+display:block;
+font-size:11px;
+font-weight:500;
+color:var(--muted);
+}
+
+.learning-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px;
+}
+
+.learning-card{
+background:white;
+border-radius:17px;
+overflow:hidden;
+box-shadow:var(--shadow);
+border:1px solid #e9eee8;
+transition:.3s;
+}
+
+.learning-card:hover{
+transform:translateY(-7px);
+box-shadow:0 18px 40px #104b2a1c;
+}
+
+.learning-card img{
+width:100%;
+height:210px;
+object-fit:cover;
+display:block;
+transition:transform .5s;
+}
+
+.learning-card:hover img{
+transform:scale(1.045);
+}
+
+.card-content{
+padding:21px;
+}
+
+.card-number{
+font-size:11px;
+font-weight:800;
+color:var(--green);
+letter-spacing:1px;
+}
+
+.card-content h3{
+font-size:19px;
+color:var(--deep);
+margin:5px 0 8px;
+}
+
+.card-content p{
+color:var(--muted);
+font-size:13px;
+margin:0 0 14px;
+}
+
+.read-more{
+display:inline-block;
+color:var(--green);
+font-weight:800;
+font-size:13px;
+border-bottom:2px solid var(--gold);
+padding-bottom:3px;
+cursor:pointer;
+}
+
+.more-text{
+display:none;
+margin-top:13px;
+padding-top:13px;
+border-top:1px solid #e8eee8;
+font-size:13px;
+color:var(--muted);
+}
+
+.more-text.open{display:block}
+
+.posts{
+background:#f2f6f1;
+}
+
+.posts-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px;
+}
+
 .post-card{
-padding:0;
-overflow:hidden
+background:white;
+border-radius:16px;
+overflow:hidden;
+box-shadow:var(--shadow);
 }
+
 .post-card img,.post-card video{
 width:100%;
-max-height:300px;
+height:240px;
 object-fit:cover;
-background:#eef2ee;
-display:block
+display:block;
+background:#e8eee8;
 }
-.post-body{padding:17px}
-.post-body h3{margin:0 0 6px}
+
+.post-body{padding:18px}
+
+.post-body h3{
+margin:0 0 7px;
+font-size:17px;
+color:var(--deep);
+}
+
+.post-body p{
+font-size:13px;
+color:var(--muted);
+margin:0 0 10px;
+}
+
 .post-date{
-font-size:12px;
-color:var(--muted)
+font-size:11px;
+color:#8b968e;
 }
+
 .empty{
-padding:25px;
+padding:35px 20px;
 text-align:center;
 color:var(--muted);
-background:#f5f8f4;
-border-radius:12px;
-grid-column:1/-1
+background:white;
+border-radius:13px;
+grid-column:1/-1;
 }
+
+.contact{
+background:var(--lime);
+}
+
+.contact-box{
+max-width:800px;
+margin:auto;
+text-align:center;
+}
+
 .social{
 display:flex;
 flex-wrap:wrap;
-gap:10px;
+gap:11px;
 justify-content:center;
-margin-top:18px
+margin-top:25px;
 }
+
 .social a{
 background:white;
 border:1px solid #dce8dc;
 color:var(--green);
-padding:9px 13px;
+padding:11px 17px;
 border-radius:30px;
-font-weight:700;
-font-size:14px
+font-weight:800;
+font-size:13px;
+transition:.25s;
 }
+
+.social a:hover{
+background:var(--green);
+color:white;
+transform:translateY(-3px);
+}
+
+.contact-message{
+margin-top:25px;
+color:var(--muted);
+font-size:13px;
+}
+
 footer{
-background:var(--deep);
+background:var(--dark);
 color:white;
 text-align:center;
-padding:25px 15px;
-font-size:13px
+padding:28px 15px;
+font-size:12px;
 }
+
+footer strong{color:var(--gold)}
+
 .float{
 position:fixed;
-right:17px;
-bottom:18px;
-z-index:20;
+right:18px;
+bottom:20px;
+z-index:90;
 border-radius:50px;
-box-shadow:0 4px 15px #0003
+box-shadow:0 5px 20px #0003;
 }
+
 .admin-fab{
 position:fixed;
 left:16px;
-bottom:18px;
-z-index:20;
+bottom:20px;
+z-index:90;
 background:#24382b;
+color:white;
+border:0;
 border-radius:50px;
-padding:11px 15px;
-font-size:13px
+padding:11px 17px;
+font-size:13px;
+font-weight:800;
+box-shadow:0 5px 20px #0003;
 }
+
 .modal{
 display:none;
 position:fixed;
 inset:0;
 background:#0009;
-z-index:50;
+z-index:200;
 overflow:auto;
-padding:18px
+padding:18px;
 }
+
 .modal.show{
 display:flex;
 align-items:center;
-justify-content:center
+justify-content:center;
 }
+
 .panel{
 background:white;
 width:min(560px,100%);
-border-radius:16px;
-padding:23px;
+border-radius:17px;
+padding:25px;
 max-height:92vh;
-overflow:auto
+overflow:auto;
 }
+
 .panel h2{color:var(--green)}
+
 .panel label{
 display:block;
-font-weight:700;
+font-weight:800;
 font-size:13px;
-margin:12px 0 5px
+margin:13px 0 5px;
 }
+
 .panel input,.panel textarea{
 width:100%;
 padding:12px;
 border:1px solid #ccd8ce;
 border-radius:8px;
-font:inherit
+font:inherit;
 }
+
 .panel textarea{min-height:90px}
+
 .row{
 display:flex;
 gap:10px;
 flex-wrap:wrap;
-margin-top:14px
+margin-top:14px;
 }
+
 .row button{flex:1}
+
 .notice{
 font-size:13px;
 color:var(--muted);
-margin-top:10px
+margin-top:10px;
 }
+
 .close{
 float:right;
 background:#edf3ed;
 color:#244b30;
-padding:7px 11px
+border:0;
+padding:7px 11px;
+border-radius:7px;
 }
-@media(max-width:720px){
-.links{
-gap:9px;
-flex-wrap:wrap;
-justify-content:flex-end
-}
+
+[hidden]{display:none!important}
+
+@media(max-width:850px){
+.links{gap:11px}
 .links a{font-size:12px}
-.nav{align-items:flex-start}
-.brand{font-size:16px}
-.hero{padding:65px 18px}
-.hero p{font-size:16px}
+.learning-grid,.posts-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
 }
+}
+
+@media(max-width:600px){
+.nav{
+align-items:flex-start;
+flex-direction:column;
+padding:12px 16px;
+}
+
+.links{
+width:100%;
+justify-content:flex-start;
+overflow-x:auto;
+flex-wrap:nowrap;
+padding:5px 0 8px;
+gap:15px;
+}
+
+.links a{white-space:nowrap}
+
+.hero{
+min-height:520px;
+background-position:center;
+}
+
+.hero-content{padding:65px 20px}
+
+.hero h1{font-size:40px}
+.hero p{font-size:15px}
+
+section{padding:58px 16px}
+
+.learning-grid,.posts-grid{
+grid-template-columns:1fr;
+gap:18px;
+}
+
+.learning-card img{height:220px}
+
+.about-highlight{gap:20px}
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="top">Maarifa Leo, Kilimo Bora Kesho</div>
+<div class="top" id="topText">
+MAARIFA LEO, KILIMO BORA KESHO
+</div>
 
 <header>
 <nav class="nav">
-<a class="brand" href="#">
+
+<a class="brand" href="#home">
 MdoeAgrtz smartkilimoplus
-<small>Kilimo • Horticulture • Agribusiness</small>
+<small>KILIMO • HORTICULTURE • AGRIBUSINESS</small>
 </a>
 
 <div class="links">
@@ -298,535 +624,97 @@ MdoeAgrtz smartkilimoplus
 <a href="#contact" data-sw="Mawasiliano" data-en="Contact">Mawasiliano</a>
 <button class="lang" id="langBtn">English</button>
 </div>
+
 </nav>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-<div class="wrap">
-<h1 id="heroTitle">Maarifa ya kilimo yanayobadilisha uzalishaji.</h1>
+<div class="hero-content">
+
+<div class="hero-label" id="heroLabel">
+JUKWAA LA ELIMU YA KILIMO
+</div>
+
+<h1 id="heroTitle">
+Maarifa ya kilimo yanayobadilisha uzalishaji.
+</h1>
+
 <p id="heroText">
 Karibu MdoeAgrtz smartkilimoplus. Jifunze horticulture,
 uzalishaji wa mazao, afya ya mimea na agribusiness kwa
 maarifa yanayoweza kutumika shambani.
 </p>
-<a class="btn" href="#learning" id="learnBtn">Anza kujifunza</a>
-<a class="btn" href="#posts" id="postsBtn">Tazama machapisho</a>
+
+<div class="hero-actions">
+<a class="btn btn-gold" href="#learning" id="learnBtn">Anza kujifunza →</a>
+<a class="btn btn-outline" href="#posts" id="postsBtn">Tazama machapisho</a>
+</div>
+
+<div class="hero-note">
+<span></span>
+Maarifa ya vitendo kwa wakulima na wanafunzi wa kilimo.
+</div>
+
 </div>
 </section>
 
+
 <section class="about" id="about">
 <div class="aboutbox">
+
 <div class="section-title">
+<div class="eyebrow">ABOUT OUR PLATFORM</div>
 <h2 id="aboutTitle">Kuhusu MdoeAgrtz smartkilimoplus</h2>
+
 <p id="aboutText">
 Jukwaa la kushirikisha maarifa ya kilimo kwa wanafunzi,
 wakulima na wadau wa sekta ya kilimo. Lengo ni kuunganisha
 elimu ya darasani na vitendo vya shambani.
 </p>
 </div>
+
+<div class="about-highlight">
+<div class="highlight-item">
+🌱 Horticulture
+<span>Uzalishaji wa bustani</span>
+</div>
+
+<div class="highlight-item">
+🌾 Crop Production
+<span>Uzalishaji wa mazao</span>
+</div>
+
+<div class="highlight-item">
+📈 Agribusiness
+<span>Biashara ya kilimo</span>
+</div>
+</div>
+
 </div>
 </section>
+
 
 <section id="learning">
 <div class="wrap">
+
 <div class="section-title">
+<div class="eyebrow">LEARN AND GROW</div>
 <h2 id="learnTitle">Maeneo ya kujifunza</h2>
-<p id="learnSub">Maarifa muhimu kwa uzalishaji bora na biashara endelevu ya kilimo.</p>
+<p id="learnSub">
+Maarifa muhimu kwa uzalishaji bora na biashara endelevu ya kilimo.
+</p>
 </div>
 
-<div class="grid">
-<article class="card">
+<div class="learning-grid">
+
+<article class="learning-card">
+<img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=85" alt="Mimea ya bustani na horticulture" loading="lazy">
+<div class="card-content">
+<div class="card-number">01 / HORTICULTURE</div>
 <h3>Horticulture</h3>
 <p>Matunda, mboga, maua, viungo, vitalu na usimamizi wa bustani.</p>
-</article>
-
-<article class="card">
-<h3>Crop production</h3>
-<p>Maandalizi ya shamba, upandaji, nafasi, palizi na usimamizi wa mazao.</p>
-</article>
-
-<article class="card">
-<h3>Pests & diseases</h3>
-<p>Utambuzi, kinga na usimamizi salama wa visumbufu na magonjwa ya mimea.</p>
-</article>
-
-<article class="card">
-<h3>Soil & plant nutrition</h3>
-<p>Afya ya udongo, virutubisho, mbolea na matumizi sahihi.</p>
-</article>
-
-<article class="card">
-<h3>Irrigation</h3>
-<p>Usimamizi wa maji na mbinu za umwagiliaji kulingana na mahitaji ya zao.</p>
-</article>
-
-<article class="card">
-<h3>Postharvest & agribusiness</h3>
-<p>Uvunaji, utunzaji baada ya mavuno, ubora, masoko na biashara ya mazao.</p>
-</article>
-</div>
-</div>
-</section>
-
-<section class="posts" id="posts">
-<div class="wrap">
-<div class="section-title">
-<h2 id="postsTitle">Machapisho ya shambani</h2>
-<p id="postsSub">Picha, video na maarifa mapya kutoka MdoeAgrtz smartkilimoplus.</p>
-</div>
-
-<div class="grid" id="postsGrid">
-<div class="empty">Machapisho yanapakia...</div>
-</div>
-</div>
-</section>
-
-<section class="contact" id="contact">
-<div class="wrap">
-<div class="section-title">
-<h2 id="contactTitle">Wasiliana nasi</h2>
-<p id="contactText">Fuata kurasa zetu na jiunge na jumuiya ya maarifa ya kilimo.</p>
-
-<div class="social">
-<a href="https://wa.me/255788119575" target="_blank">WhatsApp</a>
-<a href="https://whatsapp.com/channel/0029VbCU4zz3QxS3EtN4jm3n" target="_blank">WhatsApp Channel</a>
-<a href="https://www.tiktok.com/@mdoeagrtz" target="_blank">TikTok</a>
-<a href="https://www.instagram.com/mdoe_agrtz/" target="_blank">Instagram</a>
-<a href="https://youtube.com/@smartkilimoplus?si=skwKBiegpoP1zdB9" target="_blank">YouTube</a>
-<a href="https://www.facebook.com/share/1FdoN55jxZ/" target="_blank">Facebook</a>
-</div>
-</div>
-</div>
-</section>
-
-</main>
-
-<footer>
-© <span id="year"></span> MdoeAgrtz smartkilimoplus — Maarifa Leo, Kilimo Bora Kesho.
-</footer>
-
-<a class="btn float" href="https://wa.me/255788119575" target="_blank">WhatsApp</a>
-
-<button class="admin-fab" id="adminOpen">Admin</button>
-
-<div class="modal" id="adminModal">
-<div class="panel">
-
-<button class="close" id="closeAdmin">Funga ✕</button>
-<h2>Admin Dashboard</h2>
-
-<div id="loginArea">
-<p>Ingia kwa akaunti ya msimamizi ili kuweka picha na video.</p>
-
-<label>Email</label>
-<input id="email" type="email" placeholder="Email yako">
-
-<label>Password</label>
-<input id="password" type="password" placeholder="Password">
-
-<div class="row">
-<button id="loginBtn">Ingia</button>
-</div>
-</div>
-
-<div id="uploadArea" hidden>
-
-<p id="signedInAs" class="notice"></p>
-
-<label>Kichwa cha chapisho</label>
-<input id="postTitle" maxlength="140" placeholder="Mfano: Dalili za upungufu wa virutubisho">
-
-<label>Maelezo</label>
-<textarea id="postCaption" placeholder="Andika maelezo ya picha au video..."></textarea>
-
-<label>Chagua picha au video</label>
-<input id="mediaFile" type="file" accept="image/*,video/*">
-
-<p class="notice">Tumia faili lisilozidi 50 MB.</p>
-
-<div class="row">
-<button id="publishBtn">Chapisha</button>
-<button class="close" id="logoutBtn">Toka</button>
-</div>
-
-<p id="adminStatus" class="notice"></p>
-
-</div>
-</div>
-</div>
-
-<script>
-/* SUPABASE SETTINGS */
-
-const SUPABASE_URL = "https://osmzimbdoahtrxdmawst.supabase.co";
-
-const SUPABASE_ANON_KEY = "sb_publishable_shFMiomk4Ky85m950LhSog_mnIcst1_";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-);
-
-const BUCKET = "kilimo-media";
-
-const $ = id => document.getElementById(id);
-
-$("year").textContent = new Date().getFullYear();
-
-
-/* LANGUAGE */
-
-let currentLang = "sw";
-
-$("langBtn").addEventListener("click",()=>{
-
-currentLang = currentLang === "sw" ? "en" : "sw";
-
-document.querySelectorAll("[data-sw]").forEach(el=>{
-el.textContent = el.dataset[currentLang];
-});
-
-$("langBtn").textContent =
-currentLang === "sw" ? "English" : "Kiswahili";
-
-$("heroTitle").textContent =
-currentLang === "sw"
-? "Maarifa ya kilimo yanayobadilisha uzalishaji."
-: "Agricultural knowledge that transforms production.";
-
-$("heroText").textContent =
-currentLang === "sw"
-? "Karibu MdoeAgrtz smartkilimoplus. Jifunze horticulture, uzalishaji wa mazao, afya ya mimea na agribusiness kwa maarifa yanayoweza kutumika shambani."
-: "Welcome to MdoeAgrtz smartkilimoplus. Learn horticulture, crop production, plant health and agribusiness through practical knowledge.";
-
-$("learnBtn").textContent =
-currentLang === "sw" ? "Anza kujifunza" : "Start learning";
-
-$("postsBtn").textContent =
-currentLang === "sw" ? "Tazama machapisho" : "View posts";
-
-$("aboutTitle").textContent =
-currentLang === "sw"
-? "Kuhusu MdoeAgrtz smartkilimoplus"
-: "About MdoeAgrtz smartkilimoplus";
-
-$("aboutText").textContent =
-currentLang === "sw"
-? "Jukwaa la kushirikisha maarifa ya kilimo kwa wanafunzi, wakulima na wadau wa sekta ya kilimo. Lengo ni kuunganisha elimu ya darasani na vitendo vya shambani."
-: "A platform sharing agricultural knowledge with students, farmers and stakeholders, connecting classroom learning with field practice.";
-
-$("learnTitle").textContent =
-currentLang === "sw" ? "Maeneo ya kujifunza" : "Learning areas";
-
-$("learnSub").textContent =
-currentLang === "sw"
-? "Maarifa muhimu kwa uzalishaji bora na biashara endelevu ya kilimo."
-: "Practical knowledge for better production and sustainable agribusiness.";
-
-$("postsTitle").textContent =
-currentLang === "sw" ? "Machapisho ya shambani" : "Field posts";
-
-$("postsSub").textContent =
-currentLang === "sw"
-? "Picha, video na maarifa mapya kutoka MdoeAgrtz smartkilimoplus."
-: "Photos, videos and updates from MdoeAgrtz smartkilimoplus.";
-
-$("contactTitle").textContent =
-currentLang === "sw" ? "Wasiliana nasi" : "Contact us";
-
-$("contactText").textContent =
-currentLang === "sw"
-? "Fuata kurasa zetu na jiunge na jumuiya ya maarifa ya kilimo."
-: "Follow our pages and join the agricultural knowledge community.";
-
-});
-
-
-/* ADMIN MODAL */
-
-$("adminOpen").onclick = () => {
-$("adminModal").classList.add("show");
-};
-
-$("closeAdmin").onclick = () => {
-$("adminModal").classList.remove("show");
-};
-
-$("adminModal").addEventListener("click",e=>{
-if(e.target === $("adminModal")){
-$("adminModal").classList.remove("show");
-}
-});
-
-
-/* ADMIN SESSION */
-
-function setAdminUI(session){
-
-const loggedIn = !!session;
-
-$("loginArea").hidden = loggedIn;
-$("uploadArea").hidden = !loggedIn;
-
-$("signedInAs").textContent =
-loggedIn ? "Umeingia: " + (session.user.email || "Admin") : "";
-
-}
-
-async function checkSession(){
-
-const {data,error} = await supabaseClient.auth.getSession();
-
-if(error){
-console.error(error);
-}
-
-setAdminUI(data.session);
-
-}
-
-
-/* LOGIN */
-
-$("loginBtn").onclick = async ()=>{
-
-const email = $("email").value.trim();
-const password = $("password").value;
-
-if(!email || !password){
-$("adminStatus").textContent = "Weka email na password.";
-return;
-}
-
-$("adminStatus").textContent = "Inaingia...";
-
-const {data,error} =
-await supabaseClient.auth.signInWithPassword({
-email,
-password
-});
-
-if(error){
-$("adminStatus").textContent =
-"Imeshindikana kuingia: " + error.message;
-return;
-}
-
-setAdminUI(data.session);
-
-$("adminStatus").textContent = "Umeingia kikamilifu.";
-
-};
-
-
-/* LOGOUT */
-
-$("logoutBtn").onclick = async ()=>{
-
-await supabaseClient.auth.signOut();
-
-setAdminUI(null);
-
-$("adminStatus").textContent = "Umetoka kwenye akaunti.";
-
-};
-
-
-/* UPLOAD AND PUBLISH */
-
-$("publishBtn").onclick = async ()=>{
-
-const title = $("postTitle").value.trim();
-const caption = $("postCaption").value.trim();
-const file = $("mediaFile").files[0];
-
-const status = $("adminStatus");
-
-if(!title || !file){
-status.textContent = "Jaza kichwa na chagua picha au video.";
-return;
-}
-
-if(file.size > 50 * 1024 * 1024){
-status.textContent = "Faili ni kubwa kuliko 50 MB.";
-return;
-}
-
-const {data:{session}} =
-await supabaseClient.auth.getSession();
-
-if(!session){
-status.textContent = "Tafadhali ingia tena.";
-setAdminUI(null);
-return;
-}
-
-const safeName = file.name
-.toLowerCase()
-.replace(/[^a-z0-9._-]/g,"-");
-
-const path =
-session.user.id + "/" + Date.now() + "-" + safeName;
-
-status.textContent = "Inapakia faili...";
-
-const {error:uploadError} =
-await supabaseClient.storage
-.from(BUCKET)
-.upload(path,file,{
-cacheControl:"3600",
-upsert:false,
-contentType:file.type
-});
-
-if(uploadError){
-status.textContent =
-"Imeshindikana kupakia faili: " + uploadError.message;
-return;
-}
-
-const {data:urlData} =
-supabaseClient.storage
-.from(BUCKET)
-.getPublicUrl(path);
-
-const mediaType =
-file.type.startsWith("video/") ? "video" : "image";
-
-status.textContent = "Inahifadhi chapisho...";
-
-const {error:insertError} =
-await supabaseClient.from("posts").insert({
-
-title:title,
-caption:caption,
-media_url:urlData.publicUrl,
-media_type:mediaType,
-user_id:session.user.id
-
-});
-
-if(insertError){
-
-await supabaseClient.storage
-.from(BUCKET)
-.remove([path]);
-
-status.textContent =
-"Chapisho halijahifadhiwa: " + insertError.message;
-
-return;
-}
-
-$("postTitle").value = "";
-$("postCaption").value = "";
-$("mediaFile").value = "";
-
-status.textContent = "Chapisho limewekwa kikamilifu!";
-
-await loadPosts();
-
-};
-
-
-/* DISPLAY POSTS */
-
-async function loadPosts(){
-
-const grid = $("postsGrid");
-
-grid.innerHTML =
-'<div class="empty">Machapisho yanapakia...</div>';
-
-const {data,error} =
-await supabaseClient
-.from("posts")
-.select("id,title,caption,media_url,media_type,created_at")
-.order("created_at",{ascending:false});
-
-if(error){
-
-grid.innerHTML =
-'<div class="empty">Tatizo: ' + error.message + '</div>';
-
-console.error("Supabase error:",error);
-
-return;
-}
-
-if(!data || !data.length){
-
-grid.innerHTML =
-'<div class="empty">Bado hakuna machapisho. Machapisho mapya yataonekana hapa.</div>';
-
-return;
-}
-
-grid.innerHTML = "";
-
-data.forEach(post=>{
-
-const article = document.createElement("article");
-article.className = "card post-card";
-
-let media;
-
-if(post.media_type === "video"){
-
-media = document.createElement("video");
-media.controls = true;
-media.playsInline = true;
-media.preload = "metadata";
-
-}else{
-
-media = document.createElement("img");
-media.alt = post.title;
-media.loading = "lazy";
-
-}
-
-media.src = post.media_url;
-
-const body = document.createElement("div");
-body.className = "post-body";
-
-const heading = document.createElement("h3");
-heading.textContent = post.title;
-
-const description = document.createElement("p");
-description.textContent = post.caption || "";
-
-const date = document.createElement("div");
-date.className = "post-date";
-date.textContent =
-new Date(post.created_at).toLocaleDateString();
-
-body.append(heading,description,date);
-
-article.append(media,body);
-
-grid.append(article);
-
-});
-
-}
-
-
-/* START */
-
-checkSession();
-loadPosts();
-
-</script>
-
-<!-- BOTPRESS AI ASSISTANT -->
-
-<script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
-
-<script src="https://files.bpcontent.cloud/2026/12/16/07/20261216073954-YA1N4L7U.js" defer></script>
-
-</body>
-</html>
+<span class="read-more" onclick="toggleMore(this)">Soma zaidi +</span>
+<div class="more-text">
+Jifunze uzalishaji wa matunda na mboga, uanzishaji wa vitalu, uoteshaji wa miche, upandaji, upogoleaji na usimamizi wa mazao ya bustani
