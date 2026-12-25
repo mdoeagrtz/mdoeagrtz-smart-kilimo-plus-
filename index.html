@@ -1,720 +1,716 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sw">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MdoeAgrtz smartkilimoplus: Maarifa ya horticulture, uzalishaji wa mazao, afya ya mimea na biashara ya kilimo.">
-<meta name="theme-color" content="#104b2a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2b">
+<meta name="description" content="MdoeAgrtz smartkilimoplus — elimu ya horticulture, uzalishaji wa mazao, afya ya mimea na agribusiness.">
 <title>MdoeAgrtz smartkilimoplus | Maarifa Leo, Kilimo Bora Kesho</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
---green:#176b3a;
---deep:#104b2a;
---dark:#092f1b;
---lime:#e8f3e9;
---cream:#fbfaf4;
---gold:#e7b84b;
---ink:#1e2b22;
---muted:#66736a;
---white:#fff;
---shadow:0 12px 35px rgba(16,75,42,.10);
+--g:#123d2b;
+--g2:#1d6543;
+--lime:#c8e36a;
+--bg:#f7f8f1;
+--ink:#1c2b22;
+--muted:#68776d;
+--line:#e3e9df
 }
-
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-
+html{scroll-behavior:smooth}
 body{
 margin:0;
-background:var(--cream);
+background:var(--bg);
 color:var(--ink);
-font-family:"DM Sans",Arial,sans-serif;
-line-height:1.7;
+font:16px "DM Sans",sans-serif;
+line-height:1.65
 }
-
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
+h1,h2,h3,h4{
+font-family:Manrope,sans-serif;
+line-height:1.2
+}
+a{text-decoration:none}
+.wrap{width:min(1160px,92%);margin:auto}
 
 .top{
-background:var(--dark);
-color:#fff;
-text-align:center;
-padding:7px 12px;
-font-size:12px;
-letter-spacing:.5px;
+background:var(--g);
+color:#e6efe8;
+padding:7px 0;
+font-size:13px
 }
-
-header{
-background:rgba(255,255,255,.97);
+.top .wrap,.navin,.foot .wrap{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap
+}
+.nav{
 position:sticky;
 top:0;
-z-index:100;
-box-shadow:0 3px 20px #0000000d;
+z-index:10;
+background:#ffffffef;
 backdrop-filter:blur(12px);
+border-bottom:1px solid var(--line)
 }
-
-.nav{
-max-width:1180px;
-margin:auto;
-padding:13px 20px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-}
-
+.navin{height:76px}
 .brand{
-font-size:20px;
-font-weight:800;
-color:var(--green);
-line-height:1.2;
+display:flex;
+gap:10px;
+align-items:center;
+color:var(--g);
+font:800 18px Manrope
 }
-
+.logo{
+width:42px;
+height:42px;
+border-radius:13px;
+background:var(--g);
+color:var(--lime);
+display:grid;
+place-items:center;
+font-size:22px
+}
 .brand small{
 display:block;
-font-size:10px;
-font-weight:600;
-color:var(--muted);
-letter-spacing:1px;
-margin-top:5px;
+font:700 10px "DM Sans";
+letter-spacing:1.5px;
+color:var(--muted)
 }
-
-.links{
-display:flex;
-align-items:center;
-gap:19px;
-font-size:13px;
-font-weight:700;
+nav{display:flex;gap:24px}
+nav a{
+color:#33483b;
+font-size:14px;
+font-weight:700
 }
-
-.links a{
-transition:.2s;
-}
-
-.links a:hover{color:var(--green)}
-
-.lang{
+.nav button{
+border:1px solid var(--line);
 background:#fff;
-color:var(--green);
-border:1px solid #cbdccf;
-border-radius:30px;
-padding:8px 13px;
+color:var(--g);
+border-radius:10px;
+padding:9px 13px;
 font-weight:800;
+cursor:pointer
 }
+.menu{display:none}
 
 .hero{
-position:relative;
 min-height:570px;
 display:flex;
 align-items:center;
 color:white;
 background:
-linear-gradient(90deg,rgba(5,39,21,.92),rgba(8,56,29,.72),rgba(8,56,29,.18)),
-url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90")
-center/cover no-repeat;
+linear-gradient(90deg,#092b1de8,#092b1d85,#092b1d20),
+url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1900&q=85") center/cover
 }
-
-.hero-content{
-max-width:1180px;
-width:100%;
-margin:auto;
-padding:85px 25px;
-}
-
-.hero-label{
-display:inline-block;
-background:#ffffff20;
-border:1px solid #ffffff55;
-padding:7px 14px;
-border-radius:30px;
-font-size:12px;
-font-weight:700;
-letter-spacing:1px;
-margin-bottom:20px;
-}
-
-.hero h1{
-font-family:"Playfair Display",Georgia,serif;
-font-size:clamp(37px,5.5vw,66px);
-line-height:1.12;
-max-width:760px;
-margin:0 0 20px;
-}
-
-.hero p{
-max-width:620px;
-font-size:17px;
-color:#f1f7f1;
-margin-bottom:25px;
-}
-
-.btn{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:8px;
-border:0;
-border-radius:9px;
-background:var(--green);
-color:white;
-padding:12px 19px;
-font-size:14px;
-font-weight:800;
-transition:.25s;
-}
-
-.btn:hover{
-transform:translateY(-3px);
-box-shadow:0 8px 20px #0002;
-}
-
-.btn-gold{
-background:var(--gold);
-color:#26351f;
-}
-
-.btn-outline{
-background:transparent;
-border:1px solid #ffffffaa;
-color:white;
-}
-
-.hero-actions{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-}
-
-.hero-note{
-margin-top:35px;
-display:flex;
-align-items:center;
-gap:10px;
-font-size:12px;
-color:#e8f3e9;
-}
-
-.hero-note span{
-width:8px;
-height:8px;
-background:var(--gold);
-border-radius:50%;
-}
-
-section{padding:75px 20px}
-
-.wrap{
-max-width:1180px;
-margin:auto;
-}
-
-.section-title{
-text-align:center;
-max-width:720px;
-margin:0 auto 42px;
-}
-
+.hero article{max-width:700px;padding:90px 0}
 .eyebrow{
-color:var(--green);
+color:var(--lime);
+font-size:12px;
+letter-spacing:1.5px;
+font-weight:800
+}
+.hero h1{
+font-size:clamp(38px,6vw,68px);
+letter-spacing:-2px;
+margin:18px 0
+}
+.hero h1 em{color:var(--lime);font-style:normal}
+.hero p{
+font-size:18px;
+max-width:620px;
+color:#edf4ee
+}
+.btn{
+display:inline-block;
+padding:13px 20px;
+border-radius:11px;
+font-weight:800;
+margin:12px 8px 0 0
+}
+.primary{background:var(--lime);color:var(--g)}
+.outline{border:1px solid #ffffff99;color:white}
+
+.stats{background:var(--g);color:white}
+.stats .wrap{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+padding:24px 0;
+text-align:center
+}
+.stats strong{
+display:block;
+color:var(--lime);
+font:800 23px Manrope
+}
+.stats span{font-size:13px;color:#d7e3d9}
+
+.section{padding:78px 0}
+.kicker{
+color:var(--g2);
 font-size:12px;
 font-weight:800;
-letter-spacing:2px;
-text-transform:uppercase;
+letter-spacing:1.5px
 }
-
-.section-title h2{
-font-family:"Playfair Display",Georgia,serif;
-font-size:clamp(28px,4vw,39px);
-color:var(--deep);
-margin:7px 0 10px;
-line-height:1.2;
+.section h2{
+color:var(--g);
+font-size:clamp(29px,4vw,43px);
+margin:10px 0
 }
-
-.section-title p{
+.intro{
+max-width:700px;
 color:var(--muted);
-margin:0;
-font-size:15px;
+margin-bottom:32px
 }
 
 .about{
-background:var(--lime);
-}
-
-.aboutbox{
-max-width:850px;
-margin:auto;
-text-align:center;
-}
-
-.aboutbox p{
-font-size:16px;
-}
-
-.about-highlight{
-display:flex;
-justify-content:center;
-gap:35px;
-flex-wrap:wrap;
-margin-top:30px;
-}
-
-.highlight-item{
-font-weight:800;
-color:var(--green);
-font-size:14px;
-}
-
-.highlight-item span{
-display:block;
-font-size:11px;
-font-weight:500;
-color:var(--muted);
-}
-
-.learning-grid{
 display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:22px;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center
 }
-
-.learning-card{
-background:white;
-border-radius:17px;
-overflow:hidden;
-box-shadow:var(--shadow);
-border:1px solid #e9eee8;
-transition:.3s;
-}
-
-.learning-card:hover{
-transform:translateY(-7px);
-box-shadow:0 18px 40px #104b2a1c;
-}
-
-.learning-card img{
+.about img{
 width:100%;
-height:210px;
+height:420px;
 object-fit:cover;
-display:block;
-transition:transform .5s;
+border-radius:22px
+}
+.ticks{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:20px
+}
+.ticks span{
+background:white;
+padding:12px;
+border:1px solid var(--line);
+border-radius:10px;
+font-weight:700
 }
 
-.learning-card:hover img{
-transform:scale(1.045);
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px
 }
-
-.card-content{
-padding:21px;
+.card{
+background:white;
+border:1px solid var(--line);
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 28px #123d2b0b
 }
-
-.card-number{
-font-size:11px;
-font-weight:800;
-color:var(--green);
-letter-spacing:1px;
+.card img{
+width:100%;
+height:195px;
+object-fit:cover
 }
-
-.card-content h3{
-font-size:19px;
-color:var(--deep);
-margin:5px 0 8px;
-}
-
-.card-content p{
-color:var(--muted);
-font-size:13px;
-margin:0 0 14px;
-}
-
-.read-more{
+.body{padding:20px}
+.tag{
 display:inline-block;
-color:var(--green);
-font-weight:800;
-font-size:13px;
-border-bottom:2px solid var(--gold);
-padding-bottom:3px;
-cursor:pointer;
-}
-
-.more-text{
-display:none;
-margin-top:13px;
-padding-top:13px;
-border-top:1px solid #e8eee8;
-font-size:13px;
-color:var(--muted);
-}
-
-.more-text.open{display:block}
-
-.posts{
-background:#f2f6f1;
-}
-
-.posts-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:22px;
-}
-
-.post-card{
-background:white;
-border-radius:16px;
-overflow:hidden;
-box-shadow:var(--shadow);
-}
-
-.post-card img,.post-card video{
-width:100%;
-height:240px;
-object-fit:cover;
-display:block;
-background:#e8eee8;
-}
-
-.post-body{padding:18px}
-
-.post-body h3{
-margin:0 0 7px;
-font-size:17px;
-color:var(--deep);
-}
-
-.post-body p{
-font-size:13px;
-color:var(--muted);
-margin:0 0 10px;
-}
-
-.post-date{
+background:#edf4e8;
+color:var(--g2);
 font-size:11px;
-color:#8b968e;
+font-weight:800;
+padding:5px 10px;
+border-radius:30px
 }
+.card h3{
+color:var(--g);
+font-size:20px;
+margin:12px 0 8px
+}
+.card p{color:var(--muted);font-size:14px}
+.read{
+border:0;
+background:none;
+color:var(--g2);
+font:800 14px "DM Sans";
+padding:8px 0;
+cursor:pointer
+}
+.detail{
+display:none;
+border-top:1px solid var(--line);
+padding-top:12px;
+color:#45564a;
+font-size:14px
+}
+.detail.open{display:block}
+.detail h4{color:var(--g);margin:14px 0 5px}
+.detail ul{padding-left:20px}
+.detail li{margin:5px 0}
 
-.empty{
-padding:35px 20px;
-text-align:center;
-color:var(--muted);
+.pale{background:#eaf0e5}
+.tips{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px
+}
+.tip,.post{
 background:white;
-border-radius:13px;
+border:1px solid var(--line);
+border-radius:15px;
+padding:22px
+}
+.tip b{
+color:#91a943;
+font:800 25px Manrope
+}
+.tip h3,.post h3{color:var(--g)}
+.tip p,.post p{
+font-size:14px;
+color:var(--muted)
+}
+.posts{background:white}
+.postgrid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px
+}
+.empty{
 grid-column:1/-1;
-}
-
-.contact{
-background:var(--lime);
-}
-
-.contact-box{
-max-width:800px;
-margin:auto;
+padding:25px;
+border:1px dashed #b7c8b8;
+border-radius:12px;
 text-align:center;
+color:var(--muted)
 }
-
+.contact{background:var(--g);color:white}
+.contact h2{color:white}
+.contact .intro{color:#d8e5da}
+.contactgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px
+}
+.contactbox{
+padding:24px;
+background:#ffffff12;
+border:1px solid #ffffff30;
+border-radius:16px
+}
 .social{
 display:flex;
+gap:9px;
 flex-wrap:wrap;
-gap:11px;
-justify-content:center;
-margin-top:25px;
+margin-top:15px
 }
-
 .social a{
-background:white;
-border:1px solid #dce8dc;
-color:var(--green);
-padding:11px 17px;
-border-radius:30px;
-font-weight:800;
-font-size:13px;
-transition:.25s;
-}
-
-.social a:hover{
-background:var(--green);
+border:1px solid #ffffff66;
+border-radius:9px;
+padding:8px 12px;
 color:white;
-transform:translateY(-3px);
+font-weight:700;
+font-size:13px
 }
-
-.contact-message{
-margin-top:25px;
-color:var(--muted);
-font-size:13px;
+.foot{
+background:#092719;
+color:#c2d0c5;
+padding:22px 0;
+font-size:13px
 }
-
-footer{
-background:var(--dark);
-color:white;
-text-align:center;
-padding:28px 15px;
-font-size:12px;
-}
-
-footer strong{color:var(--gold)}
-
-.float{
+.floating{
 position:fixed;
 right:18px;
-bottom:20px;
-z-index:90;
-border-radius:50px;
-box-shadow:0 5px 20px #0003;
+bottom:18px;
+z-index:20;
+display:grid;
+gap:9px
 }
-
-.admin-fab{
-position:fixed;
-left:16px;
-bottom:20px;
-z-index:90;
-background:#24382b;
-color:white;
+.floating a,.floating button{
+width:50px;
+height:50px;
 border:0;
-border-radius:50px;
-padding:11px 17px;
-font-size:13px;
-font-weight:800;
+border-radius:50%;
+display:grid;
+place-items:center;
+font-size:22px;
 box-shadow:0 5px 20px #0003;
+cursor:pointer
 }
-
-.modal{
+.wa{background:#20c76a;color:white}
+.adminbtn{background:var(--lime);color:var(--g)}
+.admin{
 display:none;
 position:fixed;
-inset:0;
-background:#0009;
-z-index:200;
-overflow:auto;
-padding:18px;
-}
-
-.modal.show{
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.panel{
+right:18px;
+bottom:135px;
+z-index:21;
+width:min(340px,calc(100% - 36px));
 background:white;
-width:min(560px,100%);
-border-radius:17px;
-padding:25px;
-max-height:92vh;
-overflow:auto;
+padding:20px;
+border-radius:16px;
+box-shadow:0 15px 45px #0003
 }
-
-.panel h2{color:var(--green)}
-
-.panel label{
-display:block;
-font-weight:800;
-font-size:13px;
-margin:13px 0 5px;
-}
-
-.panel input,.panel textarea{
+.admin.open{display:block}
+.admin input{
 width:100%;
-padding:12px;
-border:1px solid #ccd8ce;
+padding:10px;
+border:1px solid var(--line);
 border-radius:8px;
-font:inherit;
+margin:6px 0 12px
 }
-
-.panel textarea{min-height:90px}
-
-.row{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-top:14px;
-}
-
-.row button{flex:1}
-
-.notice{
-font-size:13px;
-color:var(--muted);
-margin-top:10px;
-}
-
-.close{
-float:right;
-background:#edf3ed;
-color:#244b30;
-border:0;
-padding:7px 11px;
-border-radius:7px;
-}
-
-[hidden]{display:none!important}
+.admin p{font-size:12px;color:var(--muted)}
 
 @media(max-width:850px){
-.links{gap:11px}
-.links a{font-size:12px}
-.learning-grid,.posts-grid{
-grid-template-columns:repeat(2,minmax(0,1fr));
+nav{
+display:none;
+position:absolute;
+top:76px;
+left:0;
+right:0;
+background:white;
+padding:20px 5%;
+flex-direction:column
 }
+nav.open{display:flex}
+.menu{display:inline-block}
+.about,.contactgrid{grid-template-columns:1fr}
+.cards,.postgrid{grid-template-columns:repeat(2,1fr)}
 }
-
-@media(max-width:600px){
-.nav{
-align-items:flex-start;
-flex-direction:column;
-padding:12px 16px;
+@media(max-width:560px){
+.navin{height:68px}
+nav{top:68px}
+.hero{min-height:530px}
+.hero p{font-size:16px}
+.stats .wrap{grid-template-columns:1fr;gap:14px}
+.section{padding:58px 0}
+.cards,.postgrid,.tips{grid-template-columns:1fr}
+.about img{height:290px}
+.ticks{grid-template-columns:1fr 1fr}
 }
-
-.links{
-width:100%;
-justify-content:flex-start;
-overflow-x:auto;
-flex-wrap:nowrap;
-padding:5px 0 8px;
-gap:15px;
-}
-
-.links a{white-space:nowrap}
-
-.hero{
-min-height:520px;
-background-position:center;
-}
-
-.hero-content{padding:65px 20px}
-
-.hero h1{font-size:40px}
-.hero p{font-size:15px}
-
-section{padding:58px 16px}
-
-.learning-grid,.posts-grid{
-grid-template-columns:1fr;
-gap:18px;
-}
-
-.learning-card img{height:220px}
-
-.about-highlight{gap:20px}
-}
-
 </style>
 </head>
-
 <body>
 
-<div class="top" id="topText">
-MAARIFA LEO, KILIMO BORA KESHO
+<div class="top">
+<div class="wrap">
+<span>🌱 Elimu ya kilimo kwa vitendo</span>
+<span>Horticulture • Uzalishaji • Biashara</span>
+</div>
 </div>
 
-<header>
-<nav class="nav">
-
+<header class="nav">
+<div class="wrap navin">
 <a class="brand" href="#home">
-MdoeAgrtz smartkilimoplus
-<small>KILIMO • HORTICULTURE • AGRIBUSINESS</small>
+<span class="logo">🌿</span>
+<span>MdoeAgrtz<small>SMARTKILIMOPLUS</small></span>
 </a>
 
-<div class="links">
-<a href="#home" data-sw="Mwanzo" data-en="Home">Mwanzo</a>
-<a href="#about" data-sw="Kuhusu" data-en="About">Kuhusu</a>
-<a href="#learning" data-sw="Mafunzo" data-en="Learning">Mafunzo</a>
-<a href="#posts" data-sw="Machapisho" data-en="Posts">Machapisho</a>
-<a href="#contact" data-sw="Mawasiliano" data-en="Contact">Mawasiliano</a>
-<button class="lang" id="langBtn">English</button>
-</div>
-
+<nav id="nav">
+<a href="#home">Mwanzo</a>
+<a href="#about">Kuhusu</a>
+<a href="#learning">Mafunzo</a>
+<a href="#posts">Machapisho</a>
+<a href="#contact">Mawasiliano</a>
 </nav>
+
+<div>
+<button id="lang">EN</button>
+<button class="menu" id="menubtn">☰</button>
+</div>
+</div>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-<div class="hero-content">
-
-<div class="hero-label" id="heroLabel">
-JUKWAA LA ELIMU YA KILIMO
-</div>
-
-<h1 id="heroTitle">
-Maarifa ya kilimo yanayobadilisha uzalishaji.
-</h1>
-
-<p id="heroText">
-Karibu MdoeAgrtz smartkilimoplus. Jifunze horticulture,
-uzalishaji wa mazao, afya ya mimea na agribusiness kwa
-maarifa yanayoweza kutumika shambani.
-</p>
-
-<div class="hero-actions">
-<a class="btn btn-gold" href="#learning" id="learnBtn">Anza kujifunza →</a>
-<a class="btn btn-outline" href="#posts" id="postsBtn">Tazama machapisho</a>
-</div>
-
-<div class="hero-note">
-<span></span>
-Maarifa ya vitendo kwa wakulima na wanafunzi wa kilimo.
-</div>
-
-</div>
-</section>
-
-
-<section class="about" id="about">
-<div class="aboutbox">
-
-<div class="section-title">
-<div class="eyebrow">ABOUT OUR PLATFORM</div>
-<h2 id="aboutTitle">Kuhusu MdoeAgrtz smartkilimoplus</h2>
-
-<p id="aboutText">
-Jukwaa la kushirikisha maarifa ya kilimo kwa wanafunzi,
-wakulima na wadau wa sekta ya kilimo. Lengo ni kuunganisha
-elimu ya darasani na vitendo vya shambani.
-</p>
-</div>
-
-<div class="about-highlight">
-<div class="highlight-item">
-🌱 Horticulture
-<span>Uzalishaji wa bustani</span>
-</div>
-
-<div class="highlight-item">
-🌾 Crop Production
-<span>Uzalishaji wa mazao</span>
-</div>
-
-<div class="highlight-item">
-📈 Agribusiness
-<span>Biashara ya kilimo</span>
-</div>
-</div>
-
-</div>
-</section>
-
-
-<section id="learning">
 <div class="wrap">
+<article>
+<div class="eyebrow">MAARIFA LEO, KILIMO BORA KESHO</div>
+<h1>Jifunze kilimo.<br><em>Kuza mafanikio.</em></h1>
+<p>Jukwaa la maarifa ya horticulture, uzalishaji wa mazao, afya ya mimea na agribusiness. Elimu inayoweza kutumika darasani na shambani.</p>
+<a class="btn primary" href="#learning">Anza kujifunza ↗</a>
+<a class="btn outline" href="#about">Tufahamu zaidi</a>
+</article>
+</div>
+</section>
 
-<div class="section-title">
-<div class="eyebrow">LEARN AND GROW</div>
-<h2 id="learnTitle">Maeneo ya kujifunza</h2>
-<p id="learnSub">
-Maarifa muhimu kwa uzalishaji bora na biashara endelevu ya kilimo.
-</p>
+<section class="stats">
+<div class="wrap">
+<div><strong>Vitendo</strong><span>Maarifa yanayotekelezeka</span></div>
+<div><strong>Horticulture</strong><span>Mboga, matunda na bustani</span></div>
+<div><strong>Ukuaji</strong><span>Kujifunza na kuboresha uzalishaji</span></div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="wrap about">
+<img src="https://images.unsplash.com/photo-1499529112087-3cb3b73aard?auto=format&fit=crop&w=1000&q=85" alt="Shamba la mazao" onerror="this.src='https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85'">
+
+<div>
+<div class="kicker">KUHUSU JUKWAA</div>
+<h2>Maarifa yanayounganisha darasa na shamba.</h2>
+<p>MdoeAgrtz smartkilimoplus ni jukwaa la elimu ya kilimo linalosambaza maarifa rahisi kueleweka na yenye msingi wa kitaalamu. Tunazungumzia uzalishaji wa mazao bora, afya ya mimea na kuongeza thamani ya mazao.</p>
+<p>Lengo ni kumsaidia mwanafunzi, mkulima na anayependa kilimo kufanya maamuzi sahihi kwa kutumia taarifa, uchunguzi na mbinu bora za uzalishaji.</p>
+<div class="ticks">
+<span>✓ Elimu ya vitendo</span>
+<span>✓ Afya ya mimea</span>
+<span>✓ Horticulture</span>
+<span>✓ Agribusiness</span>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="learning">
+  <div class="wrap">
+    <div class="kicker">KITUO CHA MAARIFA</div>
+    <h2>Jifunze mada mbalimbali za kilimo</h2>
+    <p class="intro">
+      Bonyeza “Soma zaidi” ili kufungua maelezo ya kina, hatua za utekelezaji,
+      mifano na tahadhari za kila mada.
+    </p>
+
+    <div class="cards">
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1496483648148-47c686dc86a8?auto=format&fit=crop&w=900&q=80" alt="Bustani ya mimea">
+        <div class="card-body">
+          <h3>Horticulture na bustani</h3>
+          <p>Jifunze uzalishaji na usimamizi wa mboga, matunda, maua na mimea ya mapambo.</p>
+          <button class="read-btn" onclick="toggleDetails(this)">Soma zaidi</button>
+          <div class="details">
+            <p>Horticulture ni taaluma inayohusika na uzalishaji na usimamizi wa mazao kama mboga, matunda, maua na mimea ya mapambo.</p>
+            <h4>Hatua muhimu:</h4>
+            <ol>
+              <li>Chagua zao na aina inayofaa hali ya hewa, udongo na soko.</li>
+              <li>Andaa shamba au kitalu pamoja na mfumo wa maji na mifereji.</li>
+              <li>Tumia mbegu au miche yenye afya na zingatia nafasi sahihi za upandaji.</li>
+              <li>Simamia umwagiliaji, palizi, virutubisho na udhibiti wa visumbufu.</li>
+              <li>Vuna mazao katika hatua sahihi ya ukomavu.</li>
+            </ol>
+            <p><strong>Tahadhari:</strong> Kabla ya kuanzisha uzalishaji, tathmini gharama, upatikanaji wa maji, muda wa kuvuna na mahitaji ya soko.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Shamba la mazao">
+        <div class="card-body">
+          <h3>Crop production</h3>
+          <p>Maarifa ya msingi kuhusu uzalishaji wa mazao kuanzia maandalizi ya shamba hadi mavuno.</p>
+          <button class="read-btn" onclick="toggleDetails(this)">Soma zaidi</button>
+          <div class="details">
+            <p>Uzalishaji wa mazao unahitaji mipango mizuri, uchaguzi sahihi wa mbegu na usimamizi wa shughuli zote za shambani.</p>
+            <h4>Hatua za uzalishaji:</h4>
+            <ol>
+              <li>Chunguza hali ya udongo, historia ya shamba na upatikanaji wa maji.</li>
+              <li>Chagua mbegu bora zinazofaa eneo lako.</li>
+              <li>Andaa shamba na zingatia kina na nafasi sahihi za kupanda.</li>
+              <li>Fanya palizi na tumia mbolea kulingana na mahitaji ya zao na hali ya udongo.</li>
+              <li>Fuatilia ukuaji wa mimea na rekodi gharama za uzalishaji.</li>
+            </ol>
+            <p><strong>Ushauri:</strong> Rekodi za shamba zitakusaidia kutathmini faida na kuboresha uzalishaji msimu unaofuata.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80" alt="Mimea shambani">
+        <div class="card-body">
+          <h3>Wadudu na magonjwa</h3>
+          <p>Tambua dalili za mashambulizi na jifunze mbinu sahihi za usimamizi wa visumbufu.</p>
+          <button class="read-btn" onclick="toggleDetails(this)">Soma zaidi</button>
+          <div class="details">
+            <p>Dalili kama majani kuwa ya njano, kunyauka, madoa na kudumaa zinaweza kusababishwa na wadudu, vimelea vya magonjwa au changamoto za virutubisho na maji.</p>
+            <h4>Namna ya kuchunguza:</h4>
+            <ol>
+              <li>Kagua majani, mashina, mizizi na matunda.</li>
+              <li>Angalia uwepo wa wadudu, mayai, utando au alama za kutafunwa.</li>
+              <li>Chunguza namna dalili zinavyosambaa shambani.</li>
+              <li>Fuatilia historia ya umwagiliaji, hali ya hewa na matumizi ya pembejeo.</li>
+              <li>Thibitisha chanzo kabla ya kuchagua njia ya kudhibiti.</li>
+            </ol>
+            <h4>Usimamizi jumuishi wa visumbufu (IPM):</h4>
+            <p>Tumia usafi wa shamba, mzunguko wa mazao, aina kinzani, ufuatiliaji na viumbe rafiki. Tumia viuatilifu pale inapohitajika, kwa kufuata maelekezo ya lebo, vifaa vya kujikinga na muda wa kusubiri kabla ya kuvuna.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80" alt="Udongo wa kilimo">
+        <div class="card-body">
+          <h3>Udongo na lishe ya mimea</h3>
+          <p>Elewa sifa za udongo na namna ya kuhakikisha mimea inapata virutubisho muhimu.</p>
+          <button class="read-btn" onclick="toggleDetails(this)">Soma zaidi</button>
+          <div class="details">
+            <p>Sifa za kimwili, kikemia na kikaboni za udongo huathiri ukuaji wa mimea na upatikanaji wa virutubisho.</p>
+            <h4>Namna ya kuboresha rutuba:</h4>
+            <ol>
+              <li>Chukua sampuli ya udongo kwa uchunguzi wa maabara.</li>
+              <li>Elewa pH ya udongo na upatikanaji wa virutubisho.</li>
+              <li>Tumia mboji au samadi iliyooza vizuri.</li>
+              <li>Tumia mbolea kulingana na mahitaji ya zao na hatua ya ukuaji.</li>
+              <li>Epuka kuweka mbolea karibu sana na shina la mmea.</li>
+            </ol>
+            <p><strong>Tahadhari:</strong> Usitumie mbolea kwa kubahatisha au kuzidisha kiwango bila kuzingatia mahitaji ya zao na hali ya udongo.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=900&q=80" alt="Umwagiliaji wa mimea">
+        <div class="card-body">
+          <h3>Umwagiliaji na maji</h3>
+          <p>Jifunze umuhimu wa maji na mbinu za kuyatumia kwa ufanisi katika uzalishaji.</p>
+          <button class="read-btn" onclick="toggleDetails(this)">Soma zaidi</button>
+          <div class="details">
+            <p>Maji yana umuhimu katika usanisinuru, usafirishaji wa virutubisho na kudumisha hali ya msukumo wa maji ndani ya seli za mimea.</p>
+            <p>Upungufu wa maji unaweza kusababisha kunyauka na kupungua kwa mavuno. Maji yakizidi husababisha ukosefu wa hewa kwenye mizizi na yanaweza kuchangia kuoza kwa mizizi.</p>
+            <h4>Mambo ya kuzingatia:</h4>
+            <ol>
+              <li>Aina ya udongo na uwezo wake wa kuhifadhi maji.</li>
+              <li>Hatua ya ukuaji wa zao.</li>
+              <li>Kiwango cha unyevunyevu katika eneo la mizizi.</li>
+              <li>Aina ya mfumo wa umwagiliaji: drip, sprinkler au furrow.</li>
+              <li>Hali ya hewa na mahitaji ya zao.</li>
+            </ol>
+            <p><strong>Ushauri:</strong> Usitumie ratiba moja ya umwagiliaji kwa mashamba yote. Mahitaji ya maji hutofautiana kulingana na zao, udongo na hali ya hewa.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80" alt="Mazao ya bustani">
+        <div class="card-body">
+          <h3>Postharvest na agribusiness</h3>
+          <p>Jifunze namna ya kupunguza upotevu baada ya kuvuna na kuongeza thamani ya mazao.</p>
+          <button class="read-btn" onclick="toggleDetails(this)">Soma zaidi</button>
+          <div class="details">
+            <p>Baada ya kuvuna, mazao ya horticulture yanaendelea kupumua na kupoteza maji. Joto, majeraha, uchafu na kuchelewa kusafirisha hupunguza ubora na muda wa kuhifadhi.</p>
+            <h4>Namna ya kupunguza upotevu:</h4>
+            <ol>
+              <li>Vuna katika hatua sahihi ya ukomavu.</li>
+              <li>Tumia vyombo safi vya kuvunia na kusafirishia.</li>
+              <li>Epuka kuumiza au kubana mazao.</li>
+              <li>Panga na tenga mazao kulingana na ubora na ukubwa.</li>
+              <li>Hifadhi mazao kivulini au kwenye mazingira yanayofaa.</li>
+              <li>Tumia vifungashio vinavyolinda mazao wakati wa usafirishaji.</li>
+            </ol>
+            <h4>Upande wa biashara:</h4>
+            <p>Chunguza wanunuzi, bei za msimu, gharama za pembejeo, usafirishaji na mahitaji ya soko.</p>
+            <p><strong>Kumbuka:</strong> Faida ni mapato yote ukitoa gharama zote za uzalishaji na biashara.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="principles">
+  <div class="wrap">
+    <div class="kicker">KILIMO KWA UFUNDI</div>
+    <h2>Kanuni tatu za mkulima makini</h2>
+    <div class="cards">
+      <div class="card card-body">
+        <h3>01. Chunguza kabla ya kutenda</h3>
+        <p>Usikimbilie kutumia dawa au mbolea kabla ya kuelewa tatizo lililopo shambani.</p>
+      </div>
+      <div class="card card-body">
+        <h3>02. Rekodi shughuli zako</h3>
+        <p>Andika tarehe za kupanda, pembejeo zilizotumika, gharama na kiasi cha mavuno.</p>
+      </div>
+      <div class="card card-body">
+        <h3>03. Jifunze kila msimu</h3>
+        <p>Tathmini mafanikio na changamoto za kila msimu ili kuboresha uzalishaji unaofuata.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="posts">
+  <div class="wrap">
+    <div class="kicker">HABARI NA MAKALA</div>
+    <h2>Machapisho ya hivi karibuni</h2>
+    <p class="intro">
+      Machapisho yataonekana hapa baada ya muunganisho wa Supabase kusanidiwa.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="kicker">TUUNGANE</div>
+    <h2>Endelea kujifunza nasi</h2>
+    <p class="intro">
+      Fuatilia MdoeAgrtz smartkilimoplus kupitia mitandao yetu ya kijamii.
+    </p>
+
+    <div class="social-links">
+      <a href="https://www.tiktok.com/@mdoeagrtz" target="_blank">TikTok</a>
+      <a href="https://www.instagram.com/mdoe_agrtz/" target="_blank">Instagram</a>
+      <a href="https://youtube.com/@smartkilimoplus?si=skwKBiegpoP1zdB9" target="_blank">YouTube</a>
+      <a href="https://www.facebook.com/share/1FdoN55jxZ/" target="_blank">Facebook</a>
+      <a href="https://wa.me/255788119575" target="_blank">WhatsApp</a>
+      <a href="https://whatsapp.com/channel/0029VbCU4zz3QxS3EtN4jm3n" target="_blank">WhatsApp Channel</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    © <span id="year"></span> MdoeAgrtz smartkilimoplus.
+    Maarifa Leo, Kilimo Bora Kesho.
+  </p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/255788119575" target="_blank" aria-label="WhatsApp">
+  WhatsApp
+</a>
+
+<button class="admin-button" onclick="toggleAdmin()">Admin</button>
+
+<div class="admin-panel" id="adminPanel">
+  <button onclick="toggleAdmin()" class="close-btn">×</button>
+  <h3>Admin Settings</h3>
+  <p>Muunganisho wa Supabase bado unahitaji kusanidiwa na kuthibitishwa.</p>
+  <p>Usiweke Service Role Key kwenye HTML ya tovuti. Tumia Publishable/Anon Key kwa upande wa browser.</p>
 </div>
 
-<div class="learning-grid">
+<script>
+  // Mwaka wa sasa
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-<article class="learning-card">
-<img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=85" alt="Mimea ya bustani na horticulture" loading="lazy">
-<div class="card-content">
-<div class="card-number">01 / HORTICULTURE</div>
-<h3>Horticulture</h3>
-<p>Matunda, mboga, maua, viungo, vitalu na usimamizi wa bustani.</p>
-<span class="read-more" onclick="toggleMore(this)">Soma zaidi +</span>
-<div class="more-text">
-Jifunze uzalishaji wa matunda na mboga, uanzishaji wa vitalu, uoteshaji wa miche, upandaji, upogoleaji na usimamizi wa mazao ya bustani
+  // Soma zaidi
+  function toggleDetails(button) {
+    const details = button.nextElementSibling;
+
+    if (details.style.display === "block") {
+      details.style.display = "none";
+      button.textContent = "Soma zaidi";
+    } else {
+      details.style.display = "block";
+      button.textContent = "Funga maelezo";
+    }
+  }
+
+  // Menu ya simu
+  function toggleMenu() {
+    const nav = document.querySelector(".nav-links");
+    nav.classList.toggle("active");
+  }
+
+  // Admin panel
+  function toggleAdmin() {
+    const panel = document.getElementById("adminPanel");
+    panel.classList.toggle("active");
+  }
+
+  // Lugha
+  function changeLanguage() {
+    alert("English version is being prepared.");
+  }
+</script>
+
+<!-- Botpress AI Assistant -->
+<script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js" defer></script>
+<script src="https://files.bpcontent.cloud/2026/12/16/07/20261216073954-YA1N4L7U.js" defer></script>
+
+</body>
+</html>
